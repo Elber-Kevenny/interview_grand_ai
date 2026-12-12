@@ -1,0 +1,11 @@
+{
+  "name": "interview_grand_ai",
+  "version": "1.0.0",
+  "description": "assistente de IA para aprendizado",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Elber",
+  "license": "ISC"
+}
