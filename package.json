@@ -3,8 +3,9 @@
   "version": "1.0.0",
   "description": "assistente de IA para aprendizado",
   "main": "index.ts",
+  "type": "module",
   "scripts": {
-    "dev": "npx tsx src/index.ts",
+    "dev": "npx tsx watch src/server/index.ts",
     "build": "tsc",
     "start": "node dist/index.js"
   },
