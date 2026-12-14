@@ -6,6 +6,8 @@
   "type": "module",
   "scripts": {
     "dev": "npx tsx watch src/server/index.ts",
+    "services:up": "docker compose -f ./infra/compose.yaml up -d",
+    "services:down": "docker compose -f ./infra/compose.yaml down",
     "build": "tsc",
     "start": "node dist/index.js"
   },
@@ -13,11 +15,17 @@
   "license": "ISC",
   "dependencies": {
     "axios": "^1.22.0",
+    "bcrypt": "^6.0.0",
     "dotenv": "^18.0.10",
-    "fastify": "^5.12.9"
+    "fastify": "^5.12.9",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.1"
   },
   "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
+    "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }
