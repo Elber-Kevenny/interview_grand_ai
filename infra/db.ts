@@ -28,25 +28,23 @@ export const getNewClient = async () => {
 
   await client.connect();
   return client;
-
 };
 
 const initializeDb = async () => {
-   await query(`
+  await query(`
       CREATE TABLE IF NOT EXISTS users (
       id SERIAL PRIMARY KEY,
       user_id TEXT UNIQUE,
       password TEXT NOT NULL,
-      learning_profile TEXT DEFAULT 'This user has no learning profile yet.'
+      learning_profile TEXT DEFAULT 'This user has no learning profile yet.',
+      feedback TEXT DEFAULT 'This user has no feedback'
       )
     `);
   console.log("User table initialized");
-}
-
-
+};
 
 export default {
   query,
   getNewClient,
-  initializeDb
-}
+  initializeDb,
+};

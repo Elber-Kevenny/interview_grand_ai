@@ -2,8 +2,6 @@ import Fastify from "fastify";
 import { userRoutes } from "./routes/index.js";
 import db from "../../infra/db.js";
 
-
-
 const fastify = Fastify({ logger: true });
 
 const PORT = 4000;
