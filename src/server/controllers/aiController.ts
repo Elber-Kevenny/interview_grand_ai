@@ -29,26 +29,28 @@ const aiPost = async (
     const { prompt } = request.body;
     const { user_id } = request.user;
 
-    const query = "SELECT learning_profile FROM users WHERE user_id = $1;"
-    const result = db.query({ text: query, values: [user_id] });
+    const query = "SELECT learning_profile, feedback FROM users WHERE user_id = $1;"
+    const result = await db.query({ text: query, values: [user_id] });
 
     const learningProfile = result?.learning_profile || "This user has no recorded learning profile yet";
+    const feedbackProfile = result?.feedback || "no feedback";
 
-    const { answer, updatedProfileSummary } = await generateResponseWithSummary(prompt, learningProfile);
+    const { answer, updatedProfileSummary, feedback } = await generateResponseWithSummary(prompt, learningProfile, feedbackProfile);
 
     await db.query({
       text:
       `UPDATE users
-      SET learning_profile = $1
-      WHERE user_id = $2;
-      `, values: [updatedProfileSummary, user_id]})
+      SET learning_profile = $1,
+          feedback = $2
+      WHERE user_id = $3;
+      `, values: [updatedProfileSummary, feedback, user_id]})
 
     if (!prompt) {
       return reply.status(400).send({ error: "Prompt is required" });
     }
-    reply.send({ answer, updatedProfileSummary });
+    reply.send({ answer, updatedProfileSummary, feedback });
   } catch (error: any) {
-    console.error("Erro no catch do aiPost: ", error.message);
+    console.error("Error in the aiPost catch block: ", error.message);
     reply.status(500).send({
       error: "Error processing Query",
       details: error.message,

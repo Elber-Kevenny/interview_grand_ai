@@ -37,7 +37,8 @@ const initializeDb = async () => {
       id SERIAL PRIMARY KEY,
       user_id TEXT UNIQUE,
       password TEXT NOT NULL,
-      learning_profile TEXT DEFAULT 'This user has no learning profile yet.'
+      learning_profile TEXT DEFAULT 'This user has no learning profile yet.',
+      feedback TEXT DEFAULT 'This user has no feedback'
       )
     `);
   console.log("User table initialized");
