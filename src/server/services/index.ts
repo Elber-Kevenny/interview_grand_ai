@@ -12,10 +12,10 @@ export async function generateResponseWithSummary(
   feedback: string,
 ): Promise<any> {
   const words = [
-    {explique: "Você deve dar uma explicação detalhada" },
+    { explique: "Você deve dar uma explicação detalhada" },
     { codigo: "retorne um exemplo de código no formateo JSON" },
-    {pratica: "mostre exemplos de como aplicar esse conceito na vida real"}
-  ]
+    { pratica: "mostre exemplos de como aplicar esse conceito na vida real" },
+  ];
   try {
     const requestData = {
       contents: [
@@ -48,14 +48,16 @@ export async function generateResponseWithSummary(
     const response = await axios.post(API_URL, requestData, {
       headers: { "Content-Type": "application/json" },
     });
-    const rawText = response?.data?.candidates?.[0]?.content?.parts?.[0]?.text || {};
+    const rawText =
+      response?.data?.candidates?.[0]?.content?.parts?.[0]?.text || {};
     const cleanedJson = rawText.replace(/```json|```/g, "").trim();
 
     try {
       const parsedResponse = JSON.parse(cleanedJson);
       return {
         answer: parsedResponse.response || "No valid response received",
-        updatedProfileSummary: parsedResponse.updatedProfileSummary || learningProfile,
+        updatedProfileSummary:
+          parsedResponse.updatedProfileSummary || learningProfile,
         feedback: parsedResponse.feedback || "No feedback",
       };
     } catch (error: any) {

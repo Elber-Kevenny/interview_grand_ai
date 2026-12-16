@@ -28,11 +28,10 @@ export const getNewClient = async () => {
 
   await client.connect();
   return client;
-
 };
 
 const initializeDb = async () => {
-   await query(`
+  await query(`
       CREATE TABLE IF NOT EXISTS users (
       id SERIAL PRIMARY KEY,
       user_id TEXT UNIQUE,
@@ -42,12 +41,10 @@ const initializeDb = async () => {
       )
     `);
   console.log("User table initialized");
-}
-
-
+};
 
 export default {
   query,
   getNewClient,
-  initializeDb
-}
+  initializeDb,
+};

@@ -10,7 +10,7 @@ const JWT_SECRET = process.env.JWT_SECRET!!;
 type User = {
   user_id: string;
   password: string;
-}
+};
 type ChatBody = {
   prompt: string;
   user: User;
@@ -22,28 +22,37 @@ type UserBody = {
 };
 
 const aiPost = async (
-  request: FastifyRequest<{ Body: ChatBody}>,
+  request: FastifyRequest<{ Body: ChatBody }>,
   reply: FastifyReply,
 ) => {
   try {
     const { prompt } = request.body;
     const { user_id } = request.user;
 
-    const query = "SELECT learning_profile, feedback FROM users WHERE user_id = $1;"
+    const query =
+      "SELECT learning_profile, feedback FROM users WHERE user_id = $1;";
     const result = await db.query({ text: query, values: [user_id] });
 
-    const learningProfile = result?.learning_profile || "This user has no recorded learning profile yet";
+    const learningProfile =
+      result?.learning_profile ||
+      "This user has no recorded learning profile yet";
     const feedbackProfile = result?.feedback || "no feedback";
 
-    const { answer, updatedProfileSummary, feedback } = await generateResponseWithSummary(prompt, learningProfile, feedbackProfile);
+    const { answer, updatedProfileSummary, feedback } =
+      await generateResponseWithSummary(
+        prompt,
+        learningProfile,
+        feedbackProfile,
+      );
 
     await db.query({
-      text:
-      `UPDATE users
+      text: `UPDATE users
       SET learning_profile = $1,
           feedback = $2
       WHERE user_id = $3;
-      `, values: [updatedProfileSummary, feedback, user_id]})
+      `,
+      values: [updatedProfileSummary, feedback, user_id],
+    });
 
     if (!prompt) {
       return reply.status(400).send({ error: "Prompt is required" });
@@ -68,7 +77,6 @@ const register = async (
   }
 
   try {
-
     const hashpassword = await bcrypt.hash(password, 10);
     const query =
       "INSERT INTO users (user_id, password, learning_profile) VALUES ($1, $2, $3);";
@@ -78,7 +86,7 @@ const register = async (
       JSON.stringify({ previousQuery: [], strengths: {}, weaknesses: {} }),
     ];
     const token = jwt.sign({ user_id: email }, JWT_SECRET, { expiresIn: "7d" });
-    await db.query({text: query, values});
+    await db.query({ text: query, values });
     reply.send({ token });
   } catch (error: any) {
     console.error("Registration error: ", error);
@@ -96,18 +104,18 @@ const login = async (
   }
 
   try {
-    const values = [email]
-    const query2 = "SELECT * FROM users WHERE user_id = $1;"
-    const result = await db.query({text: query2, values});
+    const values = [email];
+    const query2 = "SELECT * FROM users WHERE user_id = $1;";
+    const result = await db.query({ text: query2, values });
     const user = result.rows[0];
     if (!user || !(await bcrypt.compare(password, user.password))) {
       return reply.status(400).send({ error: "Invalid email or password" });
     }
     const token = jwt.sign({ user_id: email }, JWT_SECRET, { expiresIn: "7d" });
-    reply.send({token})
-  } catch (error: any) { 
+    reply.send({ token });
+  } catch (error: any) {
     console.error("Login error: ", error);
-    reply.status(500).send({error: "Failed to authenticate user"})
+    reply.status(500).send({ error: "Failed to authenticate user" });
   }
 };
 

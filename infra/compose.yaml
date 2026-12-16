@@ -1,14 +1,14 @@
 services:
   database:
-      image: postgres:16.0-alpine3.18
-      container_name: postgres_ia
-      ports:
-          - '5432:5432'
-      volumes: 
-          - postgres_data:/data
-      env_file:
-          - ../.env.development
+    image: postgres:16.0-alpine3.18
+    container_name: postgres_ia
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/data
+    env_file:
+      - ../.env.development
 
 volumes:
   postgres_data:
-      driver: local
+    driver: local
