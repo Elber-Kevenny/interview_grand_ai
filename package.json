@@ -8,6 +8,8 @@
     "dev": "npx tsx watch src/server/index.ts",
     "services:up": "docker compose -f ./infra/compose.yaml up -d",
     "services:down": "docker compose -f ./infra/compose.yaml down",
+    "lint:prettier:check": "prettier --check .",
+    "lint:prettier:write": "prettier --write .",
     "build": "tsc",
     "start": "node dist/index.js"
   },
@@ -26,6 +28,7 @@
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
+    "prettier": "^3.10.3",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }
