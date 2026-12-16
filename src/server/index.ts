@@ -6,7 +6,7 @@ import db from "../../infra/db.js";
 
 const fastify = Fastify({ logger: true });
 
-const PORT = 3000;
+const PORT = 4000;
 fastify.register(userRoutes);
 
 const start = async () => {
