@@ -30,7 +30,7 @@ export async function generateResponseWithSummary(
                     usuário, por categoria, por exemplo: "fraco em funções", "forte node.js". Quando o usuário enviar uma consulta
                     analise o perfil de aprendizado: '${learningProfile}' para sugerir áreas de melhoria e exibir um feedback com base 
                     nas respostas anteriores de IA e no feedback anterior: '${feedback}'. Se no prompt do usuario conter uma ou mais dessas chaves: '${words}'
-                    voce adpta sua resposta com base na orientação do valor que a chave de '${words}' contém. 
+                    voce adpta sua resposta com base na orientação do valor que a chave de '${JSON.stringify(words)}' contém. 
                     O perfil do usuário deve refletir seu progresso, destacando as áreas que ele se destaca ou precisa de mais estudo.
                     (responda com o formato JSON válido),
                     {
@@ -44,7 +44,6 @@ export async function generateResponseWithSummary(
         },
       ],
     };
-
     const response = await axios.post(API_URL, requestData, {
       headers: { "Content-Type": "application/json" },
     });
